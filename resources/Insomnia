@@ -1,0 +1,1094 @@
+type: collection.insomnia.rest/5.0
+name: LVL Back - Figma
+meta:
+  id: wrk_a38c36455e4c4a01acb81b29161d8827
+  created: 1769557440402
+  modified: 1769557440402
+collection:
+  - name: Figma 1 - Login
+    meta:
+      id: fld_8820a2f959254457a1545a81a525e763
+      created: 1769557440409
+      modified: 1769557470223
+      sortKey: -1769526489153
+    children:
+      - url: "{{ _.base_url }}/auth/register"
+        name: Register
+        meta:
+          id: req_e528f67f50d04ffcbabc02360ba2289e
+          created: 1769557440419
+          modified: 1769616384880
+          isPrivate: false
+          sortKey: -1769526489017
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "flores@example.com",
+              "password": "Password123",
+              "firstName": "Rafael",
+              "lastName": "Flores"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login"
+        name: Login
+        meta:
+          id: req_51ca74c6f7af439da3ab7f29bc24ccee
+          created: 1769557440424
+          modified: 1769641861514
+          isPrivate: false
+          sortKey: -1769526489019
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "admin@lvl.com",
+              "password": "password123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/validate"
+        name: Validate Token
+        meta:
+          id: req_93292d70042b491ea2572eb03a0379be
+          created: 1769557440428
+          modified: 1769557440428
+          isPrivate: false
+          sortKey: -1769526489022
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+            id: pair_6884c454fa104652b60f7f581a1202e3
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login"
+        name: Login Remember
+        meta:
+          id: req_e30b1c63c29c4dccb29db4fca211f54c
+          created: 1769557886187
+          modified: 1769557941314
+          isPrivate: false
+          sortKey: -1769526489018
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "test@test.com",
+              "password": "test123",
+              "rememberMe": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Figma 2 - Home
+    meta:
+      id: fld_224bf516faaf46fc8b9321fdf8606a1d
+      created: 1769557523078
+      modified: 1769557541479
+      sortKey: -1769526489103
+    children:
+      - url: "{{ _.base_url }}/projects?page=1&limit=6"
+        name: List Projects (Paginated)
+        meta:
+          id: req_c2b1c68bee114ef4a887cf2c8d8ad6c4
+          created: 1769557440449
+          modified: 1769557567235
+          isPrivate: false
+          sortKey: -1769557567165
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Figma 4 - Búsqueda Avanzada
+    meta:
+      id: fld_0b68acaf8a1a446585838acb4be09ed3
+      created: 1769557672561
+      modified: 1769559037024
+      sortKey: -1769526489078
+    children:
+      - url: "{{ _.base_url
+          }}/projects/search?code=PROJ&name=Sistema&status=PLANIFICACION&startD\
+          ateFrom=2024-01-01&startDateTo=2024-12-31&page=1&limit=10"
+        name: List Projects (Busqueda avanzada)
+        meta:
+          id: req_856cbb6584794994997f0257e4403bdd
+          created: 1769558095511
+          modified: 1769558168771
+          isPrivate: false
+          sortKey: -1769558104147
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/projects/search?code=PROJ-002"
+        name: List Projects (Solo Codigo)
+        meta:
+          id: req_ef3d4fde592d4702b5702afe23ba2ed4
+          created: 1769558216212
+          modified: 1769558341632
+          isPrivate: false
+          sortKey: -1769557835656
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/projects/search?name=Proyecto"
+        name: List Projects (Nombre)
+        meta:
+          id: req_ede1cea80ee147ba93a6e4a90a710f72
+          created: 1769558364786
+          modified: 1769558411257
+          isPrivate: false
+          sortKey: -1769557701410.5
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/projects/search?status=EN_PROGRESO"
+        name: List Projects (Estado)
+        meta:
+          id: req_c610a866a5d746dcb87c2142d0977d83
+          created: 1769558430360
+          modified: 1769558479071
+          isPrivate: false
+          sortKey: -1769557634287.75
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url
+          }}/projects/search?startDateFrom=2026-01-01&startDateTo=2026-06-30"
+        name: List Projects (Fecha - Inicio)
+        meta:
+          id: req_e1d9919e507040ff9a36ca5cb6559604
+          created: 1769558592749
+          modified: 1769558618329
+          isPrivate: false
+          sortKey: -1769557600726.375
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url
+          }}/projects/search?endDateFrom=2026-01-01&endDateTo=2027-12-31"
+        name: List Projects (Fecha - Final)
+        meta:
+          id: req_e83df7ab9587403cb97df7eaf1491749
+          created: 1769558641514
+          modified: 1769558701687
+          isPrivate: false
+          sortKey: -1769557583945.6875
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/projects/search?category=Mobile"
+        name: List Projects (Solo Categoria)
+        meta:
+          id: req_6fe32f23eeac480899dadf69e6c4770e
+          created: 1769558922571
+          modified: 1769558974657
+          isPrivate: false
+          sortKey: -1769557768533.25
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/projects/search?icon="
+        name: List Projects (icon)
+        meta:
+          id: req_251739d4dae74a3c808f041f744b2f6e
+          created: 1769563699641
+          modified: 1769563714456
+          isPrivate: false
+          sortKey: -1769557667849.125
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Figma 3 - Nuevo Proyecto
+    meta:
+      id: fld_3d8e908db7834ff08427bce58dab86de
+      created: 1769559089709
+      modified: 1769559089709
+      sortKey: -1769526489090.5
+    children:
+      - url: "{{ _.base_url }}/projects"
+        name: Create Project
+        meta:
+          id: req_99f3d48d1654458aaaada727faf0af87
+          created: 1769557440452
+          modified: 1769563807523
+          isPrivate: false
+          sortKey: -1769557567265
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "code": "PROJ-004",
+              "name": "Proyecto Mobile App",
+              "description": "Desarrollo de aplicación móvil",
+              "ownerId": "40060a95-a06a-4e6e-8c25-de4015b26cd3",
+              "companyId": "3b1d04d1-9f9d-4ce8-bbb2-6cd4cea9b6ee",
+              "status": "EN_PROGRESO",
+              "category": "Mobile Development",
+              "isShared": true,
+              "startDate": "2026-01-01T00:00:00.000Z",
+              "endDate": "2026-12-31T23:59:59.999Z"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Figma 5 - Perfil
+    meta:
+      id: fld_957412906734410d9b66752f6db6e4fe
+      created: 1769559431734
+      modified: 1769559437103
+      sortKey: -1769526489065.5
+    children:
+      - url: "{{ _.base_url }}/auth/profile"
+        name: Get Profile
+        meta:
+          id: req_1cb8fe0bbb684db8b24089832eb53730
+          created: 1769557440426
+          modified: 1769559446458
+          isPrivate: false
+          sortKey: -1769559446323
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/user/profile"
+        name: Update User
+        meta:
+          id: req_ed17fb237c40424c99096e827a63b425
+          created: 1769557440438
+          modified: 1769560353346
+          isPrivate: false
+          sortKey: -1769559446423
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "firstName": "Juan Carlos",
+              "phoneNumber": "+980303113"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/user/profile-image"
+        name: Actualizar Foto
+        meta:
+          id: req_99614183a68941d1ac5b871bee712ace
+          created: 1769559838757
+          modified: 1769560177545
+          isPrivate: false
+          sortKey: -1769559446373
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "profileImage": "https://example.com/profile.jpg"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/user/profile-image"
+        name: Eliminar Foto
+        meta:
+          id: req_f29538ed5530407184f579616825f6eb
+          created: 1769559944066
+          modified: 1769560166619
+          isPrivate: false
+          sortKey: -1769559446348
+        method: DELETE
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "profileImage": "https://example.com/profile.jpg"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Otros End Points
+    meta:
+      id: fld_be29a87103374627bba9867381d6430a
+      created: 1769616179857
+      modified: 1769616198875
+      sortKey: -1769526489059.25
+    children:
+      - name: Users
+        meta:
+          id: fld_3f152e7596b84a59854363d7083e212e
+          created: 1769557440430
+          modified: 1769616226418
+          sortKey: -1769616218308
+        children:
+          - url: "{{ _.base_url }}/user?page=1&limit=10"
+            name: List Users (Paginated)
+            meta:
+              id: req_f1e92285734747a8913146780c2e5a18
+              created: 1769557440432
+              modified: 1769557440432
+              isPrivate: false
+              sortKey: -1769526489025
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+                id: pair_dd6f41a658884d08b8f6a396740fd10b
+                type: text
+                multiline: false
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/user"
+            name: Create User
+            meta:
+              id: req_02a676384df44dfb999b4b01780fcbaf
+              created: 1769557440434
+              modified: 1769557440434
+              isPrivate: false
+              sortKey: -1769526489026
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "email": "newuser@example.com",
+                  "password": "Password123",
+                  "firstName": "María",
+                  "lastName": "González",
+                  "phoneNumber": "+1234567890",
+                  "jobTitle": "Developer"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/user/user-uuid-here"
+            name: Get User by ID
+            meta:
+              id: req_27d01dafa45243e9bfd0471c2ca32c55
+              created: 1769557440436
+              modified: 1769557440436
+              isPrivate: false
+              sortKey: -1769526489033
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/user/user-uuid-here"
+            name: Delete User
+            meta:
+              id: req_1b1c05d7d9544a24988920ec62dc6d76
+              created: 1769557440439
+              modified: 1769557440439
+              isPrivate: false
+              sortKey: -1769526489036
+            method: DELETE
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Companies
+        meta:
+          id: fld_fd43d6a2329b44429df6af246d1689ee
+          created: 1769557440441
+          modified: 1769616233215
+          sortKey: -1769616218608
+        children:
+          - url: "{{ _.base_url }}/companies?page=1&limit=10"
+            name: List Companies (Paginated)
+            meta:
+              id: req_6684295129af4ca19f8481138a1c9f08
+              created: 1769557440442
+              modified: 1769557440442
+              isPrivate: false
+              sortKey: -1769526489038
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/companies"
+            name: Create Company
+            meta:
+              id: req_6dfd3acfc4d94cbe9660545975ee3923
+              created: 1769557440443
+              modified: 1769557440443
+              isPrivate: false
+              sortKey: -1769526489038
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "name": "Tech Solutions SA",
+                  "address": "Av. Principal 123",
+                  "phone": "+1234567890",
+                  "website": "https://techsolutions.com",
+                  "logo": "https://example.com/logo.png"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/companies/company-uuid-here"
+            name: Get Company by ID
+            meta:
+              id: req_7c8fe78b16c649e7a2ef36df92977105
+              created: 1769557440445
+              modified: 1769557440445
+              isPrivate: false
+              sortKey: -1769526489039
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/companies/company-uuid-here"
+            name: Update Company
+            meta:
+              id: req_274fecef91714c6fb339b73e0ca8ef8b
+              created: 1769557440446
+              modified: 1769557440446
+              isPrivate: false
+              sortKey: -1769526489040
+            method: PATCH
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "name": "Tech Solutions Corp",
+                  "phone": "+0987654321"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/companies/company-uuid-here"
+            name: Delete Company
+            meta:
+              id: req_3fd6ca74ba304ff0bd0cfbfc7c7bf8e8
+              created: 1769557440447
+              modified: 1769557440447
+              isPrivate: false
+              sortKey: -1769526489041
+            method: DELETE
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Projects
+        meta:
+          id: fld_a6ece00ad9714237ac6cc27da161a90b
+          created: 1769557440448
+          modified: 1769616231786
+          sortKey: -1769616218508
+        children:
+          - url: "{{ _.base_url }}/projects/project-uuid-here"
+            name: Get Project by ID
+            meta:
+              id: req_bdf425514aa446a69e0c28010240249b
+              created: 1769557440451
+              modified: 1769557440451
+              isPrivate: false
+              sortKey: -1769526489044
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/projects/27a7f962-f49e-420e-a054-6587392d48da"
+            name: Update Project
+            meta:
+              id: req_40c1b454f1844a5ca31409b524343974
+              created: 1769557440453
+              modified: 1769616538836
+              isPrivate: false
+              sortKey: -1769526489045
+            method: PATCH
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"isShared" : true
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/projects/project-uuid-here"
+            name: Delete Project
+            meta:
+              id: req_a5430e5e22104b4bad7cb70b2be85082
+              created: 1769557440454
+              modified: 1769557440454
+              isPrivate: false
+              sortKey: -1769526489046
+            method: DELETE
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Cargos
+        meta:
+          id: fld_9e97ca7c7d004025bec49379e2aa11b5
+          created: 1769557440455
+          modified: 1769616228237
+          sortKey: -1769616218408
+        children:
+          - url: "{{ _.base_url }}/cargos?page=1&limit=10"
+            name: List Cargos (Paginated)
+            meta:
+              id: req_75e4d20ba0b646c9a4ddcd951ef44fc8
+              created: 1769557440456
+              modified: 1769557440456
+              isPrivate: false
+              sortKey: -1769526489048
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/cargos"
+            name: Create Cargo
+            meta:
+              id: req_2e9ca06c63e846c4b483fc8a8f6abff4
+              created: 1769557440457
+              modified: 1769557440457
+              isPrivate: false
+              sortKey: -1769526489049
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "name": "Project Manager",
+                  "description": "Responsable de la gestión del proyecto"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/cargos/cargo-uuid-here"
+            name: Get Cargo by ID
+            meta:
+              id: req_5e44775229c54f10b939142c552e8e80
+              created: 1769557440459
+              modified: 1769557440459
+              isPrivate: false
+              sortKey: -1769526489050
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/cargos/cargo-uuid-here"
+            name: Update Cargo
+            meta:
+              id: req_23f527239c5147a7a9acdb7680c1dd32
+              created: 1769557440461
+              modified: 1769557440461
+              isPrivate: false
+              sortKey: -1769526489051
+            method: PATCH
+            body:
+              mimeType: application/json
+              text: >-
+                {
+                  "description": "Responsable principal de la gestión y coordinación del proyecto"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/cargos/cargo-uuid-here"
+            name: Delete Cargo
+            meta:
+              id: req_2e3f3e9924f94c7b8f79bc9847fe22b7
+              created: 1769557440462
+              modified: 1769557440462
+              isPrivate: false
+              sortKey: -1769526489052
+            method: DELETE
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Project Members
+        meta:
+          id: fld_ebc6bc5c27754ade9f9d71cbf0a17941
+          created: 1769557440464
+          modified: 1769616218246
+          sortKey: -1769616218208
+        children:
+          - url: "{{ _.base_url }}/project-members?page=1&limit=10"
+            name: List All Members (Paginated)
+            meta:
+              id: req_ef0368cb18fd4041949295bd26cffd3e
+              created: 1769557440466
+              modified: 1769557440466
+              isPrivate: false
+              sortKey: -1769526489053
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url
+              }}/project-members/project/c29eb3d8-3570-410f-90a4-3abb85679dd7?p\
+              age=1&limit=10"
+            name: List Members by Project (Paginated)
+            meta:
+              id: req_690d6129c99c4a8a8a3bcb16237ca338
+              created: 1769557440467
+              modified: 1769557440467
+              isPrivate: false
+              sortKey: -1769526489054
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/project-members/user/user-uuid-here?page=1&limit=10"
+            name: List Projects by User (Paginated)
+            meta:
+              id: req_de48516b30164ee28fef574fa96c894a
+              created: 1769557440468
+              modified: 1769557440468
+              isPrivate: false
+              sortKey: -1769526489055
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/project-members"
+            name: Create Project Member
+            meta:
+              id: req_c5de458e37dc4c29bd5ae0e8fddfb1f5
+              created: 1769557440469
+              modified: 1769557440469
+              isPrivate: false
+              sortKey: -1769526489056
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "userId": "user-uuid-here",
+                  "projectId": "project-uuid-here",
+                  "cargoId": "cargo-uuid-here"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/project-members/member-uuid-here"
+            name: Get Project Member by ID
+            meta:
+              id: req_de1939ab8be3475b957c0ba630083691
+              created: 1769557440470
+              modified: 1769557440470
+              isPrivate: false
+              sortKey: -1769526489057
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/project-members/member-uuid-here"
+            name: Update Project Member
+            meta:
+              id: req_2d0172e5997d4748a3118f89ed615b81
+              created: 1769557440472
+              modified: 1769557440472
+              isPrivate: false
+              sortKey: -1769526489058
+            method: PATCH
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "cargoId": "new-cargo-uuid-here"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/project-members/member-uuid-here"
+            name: Delete Project Member
+            meta:
+              id: req_543bd8ec08714eed98e922e1e0a6b3b6
+              created: 1769557440473
+              modified: 1769557440473
+              isPrivate: false
+              sortKey: -1769526489058
+            method: DELETE
+            headers:
+              - name: Authorization
+                value: Bearer {{ _.token }}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_c97df24125a2452f94b5e0494c479a96
+    created: 1769557440406
+    modified: 1769557440406
+environments:
+  name: Base Environment
+  meta:
+    id: env_9fe682655a2c4b54a39d57eab4abe1f6
+    created: 1769557440404
+    modified: 1769641870458
+    isPrivate: false
+  data:
+    base_url: http://localhost:3000
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTAwMSIsImVtYWlsIjoiYWRtaW5AbHZsLmNvbSIsImlhdCI6MTc2OTY0MTg2MywiZXhwIjoxNzY5NzI4MjYzfQ.r2aoFrKmnO5Vrk-tNlqBpdoOdf5id1jl50nis7qg34U

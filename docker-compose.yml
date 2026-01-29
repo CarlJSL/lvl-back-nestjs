@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lvl-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: lvl_user
+      POSTGRES_PASSWORD: lvl_password
+      POSTGRES_DB: lvl_mobile_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - lvl-network
+volumes:
+  postgres_data:
+
+networks:
+  lvl-network:
+    driver: bridge
